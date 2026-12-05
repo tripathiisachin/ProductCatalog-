@@ -1,17 +1,50 @@
 package dev.sachin.productcatalogservice.controller;
 
+import dev.sachin.productcatalogservice.dtos.Categorydto;
+import dev.sachin.productcatalogservice.dtos.Productdto;
 import dev.sachin.productcatalogservice.model.Product;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RestController;
+import dev.sachin.productcatalogservice.service.DummyProductService;
+import dev.sachin.productcatalogservice.service.IProductService;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
 @RestController
+
+@RequestMapping
 public class ProductController {
-    @PostMapping("/products")
-    public Product createProduct(@RequestBody Product product) {
-        return product;
+
+    private IProductService productService;
+
+    public ProductController(IProductService productService) {
+        this.productService = productService;
+    }
+
+    @GetMapping
+    List<Product>getAllProducts(){
+        return  List.of();
+    }
+  @GetMapping("/{id}")
+  ResponseEntity<Productdto> getProductById(@PathVariable("id") Long id){
+        Product product = productService.getProductById(id);
+  return  new ResponseEntity<>(from (product), HttpStatus.OK);
+    }
+
+    private  Productdto from (Product product){
+        Productdto productdto = new Productdto();
+        productdto.setName(product.getName());
+        productdto.setDescription(product.getDescription());
+        productdto.setPrice(product.getPrice());
+
+        Categorydto categorydto = new Categorydto();
+        categorydto.setDescription(product.getCategory().getDescription());
+        categorydto.setId(product.getCategory().getId());
+        categorydto.setName(product.getCategory().getName());
+
+        productdto.setCategory(categorydto);
+        return productdto;
     }
 }
