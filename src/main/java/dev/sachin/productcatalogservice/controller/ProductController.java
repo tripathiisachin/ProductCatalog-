@@ -6,6 +6,7 @@ import dev.sachin.productcatalogservice.model.Product;
 import dev.sachin.productcatalogservice.service.DummyProductService;
 import dev.sachin.productcatalogservice.service.IProductService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -13,13 +14,13 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
-
-@RequestMapping
+@RequestMapping("/products")
 public class ProductController {
 
     private IProductService productService;
 
     public ProductController(IProductService productService) {
+
         this.productService = productService;
     }
 
@@ -29,6 +30,9 @@ public class ProductController {
     }
   @GetMapping("/{id}")
   ResponseEntity<Productdto> getProductById(@PathVariable("id") Long id){
+        if(id < 0){
+            return new ResponseEntity<>((HttpHeaders)null,HttpStatus.BAD_REQUEST);
+        }
         Product product = productService.getProductById(id);
   return  new ResponseEntity<>(from (product), HttpStatus.OK);
     }

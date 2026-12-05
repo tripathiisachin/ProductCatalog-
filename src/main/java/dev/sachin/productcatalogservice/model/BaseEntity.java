@@ -11,8 +11,7 @@ import java.util.Date;
 @Setter
 public class BaseEntity {
 
-    private  int id;
-
+    private  Long id;
     private Date createdAt;
     private  Date lastupdatedAt;
     private State state;
